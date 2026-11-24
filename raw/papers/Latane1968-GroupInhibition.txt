@@ -1,0 +1,27 @@
+Title: Group inhibition of bystander intervention in emergencies
+Authors: Bibb Latané, John M. Darley
+Affiliations: Columbia University, New York University
+Journal: Journal of Personality and Social Psychology, 1968, Vol. 10, No. 3, 215-221
+DOI: 10.1037/h0026570
+
+Abstract:
+Male undergraduates were placed in a room to fill out a preliminary questionnaire. As they worked, smoke began to pour through a wall vent. Whether SS reported the smoke was observed. SS who were alone in the room reported the smoke significantly faster and more frequently than SS who were in the presence of 2 passive confederates, or in groups of 3 naive SS. 75% of lone SS reported the smoke within 6 minutes, whereas only 10% of SS with 2 passive confederates did so. In the 3-naive-SS condition, in only 38% of the 8 groups did even 1 person report the smoke. The phenomenon is analyzed in terms of social influence and pluralistic ignorance: in an ambiguous situation, people observe the inaction of others and interpret the event as non-dangerous.
+
+Experimental Conditions and Detailed Empirical Findings:
+- Subjects: Columbia University male undergraduates.
+- Emergency Situation: White smoke (titanium dioxide) introduced through a wall vent, filling the room over 6 minutes.
+- Experimental Groups & Quantitative Outcomes:
+  1. Alone Condition (n = 24):
+     - 75% of subjects (18 of 24) reported the smoke within 6 minutes.
+     - Median latency to report: 2 minutes.
+  2. Three Naive Bystanders Condition (8 groups, n = 24):
+     - In only 3 of 8 groups (38%) did any subject report the smoke within 6 minutes.
+     - In 5 groups (62%), nobody reported; subjects continued filling out questionnaires despite heavy smoke.
+  3. Two Passive Confederates Condition (n = 10 naive subjects):
+     - Only 1 of 10 subjects (10%) reported the smoke.
+     - 90% sat in the room, waving away smoke and rubbing eyes, without reporting.
+- Statistical Significance:
+  - Difference between Alone (75%) and Passive Confederates (10%): p < .002.
+  - Expected vs Observed reporting in 3-person groups: Expected under independence = 98%, Observed = 38% (p < .01).
+- Theoretical Contribution:
+  - Discovery and proof of Pluralistic Ignorance (多元無知) as a powerful social inhibition factor.

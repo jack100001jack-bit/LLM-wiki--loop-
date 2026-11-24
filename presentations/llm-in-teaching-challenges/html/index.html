@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LLM 在教學上的運用問題與反思｜日式簡約學術簡報</title>
+<meta name="description" content="以日式和風簡約美學呈現之「LLM 在教學上的運用問題與反思」8 頁專題簡報。">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- 和風簡約頂部導航列 -->
+<header class="toolbar">
+  <div class="brand">
+    <div class="hanko-mini" title="教育省察">印</div>
+    <div class="brand-text">
+      <span class="sub-kanji">學術省察 · 課題研究</span>
+      <span class="brand-title">LLM 在教學上的運用問題與反思</span>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="keyboard-hint">← → / 空白鍵 翻頁</span>
+    <button id="notes-toggle" class="btn" aria-controls="notes-panel" aria-expanded="false" title="開啟講者備註 (N)">
+      <span class="btn-icon">✎</span> 備註 <kbd>N</kbd>
+    </button>
+    <button id="fullscreen" class="btn" title="全螢幕播放 (F)">
+      <span class="btn-icon">⛶</span> 全螢幕 <kbd>F</kbd>
+    </button>
+    <button id="print" class="btn" title="列印全冊或另存 PDF">
+      <span class="btn-icon">🖨</span> 列印
+    </button>
+  </div>
+</header>
+
+<!-- 和風墨線進度指示 -->
+<div class="progress-bar-container">
+  <div id="progress-bar" class="progress-bar" style="width: 12.5%;"></div>
+</div>
+
+<main id="viewport" aria-label="投影片展示區">
+<div id="stage">
+
+  <!-- ==================== SLIDE 1: 表紙 (COVER) ==================== -->
+  <section class="slide cover active" id="slide-1" aria-labelledby="title-1">
+    <div class="split-hero">
+      <div class="hero-text-side">
+        <div class="zen-header-row">
+          <span class="vertical-kanji-badge">教育・省察</span>
+          <span class="zen-tag">AI Pedagogy & Critical Reflection</span>
+        </div>
+        <h1 id="title-1" class="main-title">
+          LLM 在教學上的<br>
+          <span class="vermilion-highlight">運用問題</span>與反思
+        </h1>
+        <p class="hero-sub">
+          從認知外包、評量崩解到人際溫度的全面檢視
+        </p>
+        <div class="washi-divider"></div>
+        <div class="hero-meta">
+          <div class="meta-row">
+            <span class="meta-k">理論根基</span>
+            <span class="meta-v">Karpathy LLM Wiki · Agnew 社會關懷理論 · 旁觀者介入模型</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">研析維度</span>
+            <span class="meta-v">思考摩擦力 · 評量效度 · 事實幻覺 · 算力階層 · 社會情緒</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-side">
+        <div class="frame-japanese">
+          <img src="assets/zen-cover.jpg" alt="日本庭園與遠山禪意" class="japan-img">
+          <div class="hanko-seal-badge">
+            <img src="assets/hanko-seal.svg" alt="教學省察朱印" width="60" height="60">
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>學術研究知識庫 · 和風專題簡報</span>
+      <span class="page-num">第 壹 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 2: 課題・其の壹 (認知外包) ==================== -->
+  <section class="slide zen-slide" id="slide-2" aria-labelledby="title-2" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 課題 · 其の壹
+          </div>
+          <h2 id="title-2">認知外包：思考摩擦力的消失</h2>
+          <p class="section-lead">跳過概念推敲與理解的摩擦期，直接向 AI 索取終局答案的表面化陷阱</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card">
+            <div class="card-num">一</div>
+            <div class="card-text">
+              <h3>合宜困難（Desirable Difficulties）的喪失</h3>
+              <p>學習需要認知的摩擦與陣痛。當摘要、提煉與論述全由 AI 秒級代勞，大腦未經概念重構，無法形成長時記憶與深層理解。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">二</div>
+            <div class="card-text">
+              <h3>資訊碎片化與無系統積累</h3>
+              <p>傳統對話式 LLM 每次回答皆從零生成。正如 Karpathy 所指，若學習者未親自編譯結構化知識層，只會停留在碎片化的虛假自信中。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">三</div>
+            <div class="card-text">
+              <h3>批判性思維的主動性退化</h3>
+              <p>習慣性採納模型輸出的第一套邏輯，失去對論據、假設與限制條件的質疑本能，學習者從自主探索者淪為被動接受者。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/ink-brush.jpg" alt="墨筆與書法宣紙" class="sidebar-photo">
+          <div class="img-caption">墨跡留痕 · 思辨無捷徑</div>
+        </div>
+        <div class="zen-quote-mini">
+          「沒有思維的摩擦，就沒有智識的生長。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/undated-karpathy-llm-wiki-pattern.md] 知識複利理念 · 認知心理學理論</span>
+      <span class="page-num">第 貳 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 3: 課題・其の貳 (評量崩解) ==================== -->
+  <section class="slide zen-slide" id="slide-3" aria-labelledby="title-3" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 課題 · 其の貳
+          </div>
+          <h2 id="title-3">評量崩解：真偽難辨的學習成果</h2>
+          <p class="section-lead">傳統課後標準化作業全面被破解，教師無法衡量學生的真實掌握度</p>
+        </div>
+        <div class="shoji-matrix">
+          <div class="shoji-cell old-cell">
+            <div class="shoji-tag">傳統課後評量常態</div>
+            <h4>讀書報告 · 申論撰寫 · 程式作業</h4>
+            <p>數十年來作為檢驗學生課後吸收的黃金標準，預設學生必須親自閱讀、編寫與除錯。</p>
+            <div class="verdict-bar red-bar">現狀：已被 LLM 秒級滿分破解</div>
+          </div>
+          <div class="shoji-cell new-cell">
+            <div class="shoji-tag">引發的結構性危機</div>
+            <h4>評測污染 · 偵測死局 · 誠信模糊</h4>
+            <p>評測如同基準洩漏般失去效度；AI 偵測器充斥假陽性引發師生對立；正當輔助與抄襲界線模糊。</p>
+            <div class="verdict-bar dark-bar">衝擊：教師評價體系全面失真</div>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>核心洞見：</strong> 當學生用 AI 複製貼上就能拿高分時，評量測到的不再是學生的知識，而是操作工具的熟練度。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/washi-paper.jpg" alt="傳統和紙與書卷" class="sidebar-photo">
+          <div class="img-caption">書卷易寫 · 真知難求</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[topics/research-map.md] 評測真實性與污染 · [questions/open-questions.md] Q004/Q005</span>
+      <span class="page-num">第 參 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 4: 課題・其の參 (知識幻覺) ==================== -->
+  <section class="slide zen-slide" id="slide-4" aria-labelledby="title-4" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 課題 · 其の參
+          </div>
+          <h2 id="title-4">知識幻覺：自信包裝下的權威偏誤</h2>
+          <p class="section-lead">缺乏事實基石（Source of Truth）的初學者，極易被 AI 客觀權威的語氣誤導</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card">
+            <div class="card-num">一</div>
+            <div class="card-text">
+              <h3>精緻幻覺（Confident Hallucination）</h3>
+              <p>LLM 以極度流暢、無懈可擊的學術語調陳述捏造的文獻、公式與歷史事件。行文嚴謹卻本質虛構，具備高度隱蔽性。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">二</div>
+            <div class="card-text">
+              <h3>初學者的權威盲信（Authority Bias）</h3>
+              <p>資深專家能輕易抓出破綻，但剛入門的學生缺乏先備知識鑑別力，往往全盤採信，後續導正錯誤認知的成本極其高昂。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">三</div>
+            <div class="card-text">
+              <h3>文化均質化與在地視野消解</h3>
+              <p>主流模型多以強勢英語語料訓練，在人文與社會學議題上容易輸出均質化的西方觀點，無形中削弱學生的在地反思與多元視角。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/bamboo-mist.jpg" alt="煙雨迷霧中的竹林" class="sidebar-photo">
+          <div class="img-caption">如霧觀竹 · 真偽莫辨</div>
+        </div>
+        <div class="zen-quote-mini">
+          「最危險的謊言，是包裝在專業術語裡的謊言。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[AGENTS.md] Evidence Protocol：不可變事實真理（Source of Truth）之必要性</span>
+      <span class="page-num">第 肆 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 5: 課題・其の肆 (數位落差) ==================== -->
+  <section class="slide zen-slide" id="slide-5" aria-labelledby="title-5" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 課題 · 其の肆
+          </div>
+          <h2 id="title-5">數位落差：算力資本主義下的教育不平等</h2>
+          <p class="section-lead">推論計算預算（Inference Budget）與進階模型門檻，恐讓教育成為階級固化的加速器</p>
+        </div>
+        <div class="two-col-flow">
+          <div class="flow-panel">
+            <div class="panel-badge">雙重落差的疊加效應</div>
+            <div class="point-item">
+              <strong>1. 模型能力之階層化：</strong>
+              <p>免費基礎模型 vs 高算力付費推論模型在複雜邏輯證明與多步驟推理上存在巨大鸿溝。能負擔月費的家庭等於為孩子配備頂級 24 小時私人家教。</p>
+            </div>
+            <div class="point-item">
+              <strong>2. 數位素養與引導資源鴻溝：</strong>
+              <p>優勢背景學生懂得將 AI 當作研究槓桿；缺乏引導的弱勢學生，往往將 AI 僅當作應付作業的抄襲工具，進一步擴大實質能力差距。</p>
+            </div>
+          </div>
+          <div class="stat-sidebar-japanese">
+            <div class="stat-box-jp">
+              <span class="stat-jp-label">算力門檻</span>
+              <span class="stat-jp-num">$20+ <small>/月</small></span>
+              <span class="stat-jp-desc">進階推論模型使用成本</span>
+            </div>
+            <div class="stat-box-jp">
+              <span class="stat-jp-label">社會階梯</span>
+              <span class="stat-jp-num">Divided</span>
+              <span class="stat-jp-desc">科技資本反向加深教育階層化</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/torii-stairs.jpg" alt="京都鳥居深山石階" class="sidebar-photo">
+          <div class="img-caption">階梯層遞 · 算力之隔</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[questions/open-questions.md] Q001：推論計算預算差異之收益與成本分配</span>
+      <span class="page-num">第 伍 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 6: 課題・其の伍 (情感缺席) ==================== -->
+  <section class="slide zen-slide" id="slide-6" aria-labelledby="title-6" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 課題 · 其の伍
+          </div>
+          <h2 id="title-6">情感缺席：冷冰冰的演算法無法陶冶靈魂</h2>
+          <p class="section-lead">教育不僅是資訊傳輸，更是情緒支持與倫理實踐；人機互動無法取代真實人際同理</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card warm-card">
+            <div class="card-num tea-num">一</div>
+            <div class="card-text">
+              <h3>情感同理（Affective Empathy）不可替代</h3>
+              <p>面對學業挫折與生活失利時，學生需要的是真誠的人際接納。AI 可以生成標準安慰金句，但演算法內部毫無真正悲憫與情緒共鳴。</p>
+            </div>
+          </div>
+          <div class="zen-card warm-card">
+            <div class="card-num tea-num">二</div>
+            <div class="card-text">
+              <h3>同儕協作與合作學習的邊緣化</h3>
+              <p>過度依賴人機孤立互動，同儕之間的意見溝通、摩擦調適與協作經驗顯著縮減，剝奪了青年期關鍵的社會化歷程。</p>
+            </div>
+          </div>
+          <div class="zen-card warm-card">
+            <div class="card-num tea-num">三</div>
+            <div class="card-text">
+              <h3>道德直覺與親社會本能的鈍化</h3>
+              <p>正如校園霸凌實證所揭示，挺身相助仰賴在真實群體生活中磨礪出的道德直覺（Moral Intuition）。純機器學習環境無法培育社會責任心。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/tea-ceremony.jpg" alt="日式茶道茶盞與靜心茶室" class="sidebar-photo">
+          <div class="img-caption">一期一會 · 人心之溫</div>
+        </div>
+        <div class="zen-quote-mini">
+          「機器可以模擬同理，但無法對你產生同理。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[concepts/social-concern-theory.md] 社會關懷理論 · [sources/Chen2021-BystanderBullying.md] 高中職同理實證</span>
+      <span class="page-num">第 陸 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 7: 解決策 (教育架構重塑) ==================== -->
+  <section class="slide zen-slide" id="slide-7" aria-labelledby="title-7" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label green-label">
+            <span class="green-dot"></span> 解決策 · 教育重構
+          </div>
+          <h2 id="title-7">破解之道：從防堵禁令走向教學架構重構</h2>
+          <p class="section-lead">全面禁令注定失敗，唯有重塑評量體系、導入知識複利架構，並厚植人文核心</p>
+        </div>
+        <div class="solution-boxes-jp">
+          <div class="sol-box-item">
+            <div class="sol-idx">壹</div>
+            <div class="sol-desc">
+              <h4>評量革命：重過程輕結果（Process over Product）</h4>
+              <p>轉向課堂即時口試、分組實體辯論、現場問題解決與手繪推論心智圖。考核學生的「提問品質、除錯過程與批判辨析」，而非標準答案紙。</p>
+            </div>
+          </div>
+          <div class="sol-box-item">
+            <div class="sol-idx">貳</div>
+            <div class="sol-desc">
+              <h4>思維升級：引進「知識複利」架構（LLM Wiki Paradigm）</h4>
+              <p>教導學生將 AI 定位為「策展校對助手」而非「答案代工」。要求保留事實真理原件（Source of Truth），親自編譯維護跨章節的結構化知識網絡。</p>
+            </div>
+          </div>
+          <div class="sol-box-item">
+            <div class="sol-idx">參</div>
+            <div class="sol-desc">
+              <h4>厚植靈魂：深化社會情緒學習（SEL & SEE Learning）</h4>
+              <p>強化面對面同儕互助與同理心實踐，推動倫理道德直覺養成，讓科技成為支持合作的支點，守護演算法無法觸及的人性核心。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/bonsai-tree.jpg" alt="庭園松柏盆栽精心修剪" class="sidebar-photo">
+          <div class="img-caption">精心栽培 · 順木之天</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/undated-karpathy-llm-wiki-pattern.md] · [topics/school-bullying-intervention.md] SEL 實踐</span>
+      <span class="page-num">第 柒 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 8: 結び (結語與反思) ==================== -->
+  <section class="slide conclusion-slide" id="slide-8" aria-labelledby="title-8" hidden>
+    <div class="conclusion-inner">
+      <div class="zen-crest">
+        <img src="assets/enso-brush.svg" alt="禪意圓相" class="enso-img">
+      </div>
+      <div class="conclusion-content-box">
+        <span class="zen-sub-badge">結び · 終章反思</span>
+        <h2>科技是放大器，<br>決定方向的是教育的初心</h2>
+        <div class="quote-washi">
+          <p class="quote-main">
+            「我們期望未來的學生，是熟練按下按鈕接收平庸輸出的『答案消費者』？<br>
+            還是具備批判思維、深具同理心，能引導 AI 解決真實難題的『自主創造者』？」
+          </p>
+        </div>
+        <div class="references-jp">
+          <span class="ref-lead">本專題報告立論依據學術知識庫文獻體系：</span>
+          <div class="ref-pills-row">
+            <span class="jp-pill">Robert Agnew (2014) 社會關懷理論</span>
+            <span class="jp-pill">陳柏勳 (2021) 霸凌旁觀與親社會介入實證</span>
+            <span class="jp-pill">Andrej Karpathy (2026) LLM Wiki 知識複利理念</span>
+          </div>
+        </div>
+      </div>
+      <div class="conclusion-art">
+        <div class="sunset-frame">
+          <img src="assets/japan-sunset.jpg" alt="暮色中的日本寺院" class="sunset-photo">
+          <div class="hanko-bottom">
+            <img src="assets/hanko-seal.svg" alt="教育省察朱印" width="65" height="65">
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span><a href="../../../wiki/index.md">開啟學術 Wiki 內容索引</a> · 學術研究知識庫 呈獻</span>
+      <span class="page-num">第 捌 頁 ／ 全 八 頁</span>
+    </footer>
+  </section>
+
+</div>
+</main>
+
+<!-- 講者備註面板 (和風紙感設計) -->
+<aside id="notes-panel" class="notes-panel" aria-label="講者備註面板" hidden>
+  <div class="notes-header">
+    <div class="notes-title-wrap">
+      <span class="notes-hanko">註</span>
+      <h3>講者備註 (Speaker Notes)</h3>
+    </div>
+    <button id="notes-close" class="btn-close" aria-label="關閉備註">✕</button>
+  </div>
+  <div id="notes-content" class="notes-body">
+    <!-- 動態填入備註內容 -->
+  </div>
+</aside>
+
+<!-- 底部和風導航鍵盤指示 -->
+<nav class="nav-controls" aria-label="簡報頁面導航">
+  <button id="prev-btn" class="nav-btn" title="上一頁 (←)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div class="page-indicator">
+    <span id="current-slide">1</span> <span class="divider">/</span> <span id="total-slides">8</span>
+  </div>
+  <button id="next-btn" class="nav-btn" title="下一頁 (→)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+</nav>
+
+</body>
+</html>

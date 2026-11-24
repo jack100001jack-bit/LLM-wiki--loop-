@@ -1,0 +1,26 @@
+Title: Bystander intervention in emergencies: Diffusion of responsibility
+Authors: John M. Darley, Bibb Latané
+Affiliations: New York University, Columbia University
+Journal: Journal of Personality and Social Psychology, 1968, Vol. 8, No. 4, 377-383
+DOI: 10.1037/h0025589
+
+Abstract:
+SS overheard an epileptic seizure in progress over an intercom system. Varying numbers of bystanders were made to appear to be present. The speed and likelihood with which SS reported the emergency to the experimenter were recorded. The presence of other bystanders reduced the individual's feelings of responsibility and lowered the speed of reporting (p < .01). Indeed, SS in the lone condition were significantly more likely to help than those in the group conditions. If only 1 bystander was present, SS reported the emergency in 85% of cases; if 4 bystanders were present, only 31% reported it. The results support the diffusion of responsibility hypothesis.
+
+Experimental Conditions and Detailed Empirical Findings:
+- Total Subjects: 72 NYU undergraduate students in introductory psychology (59 females, 13 males).
+- Experimental Setting: Isolated laboratory rooms, communication conducted entirely via audio intercom.
+- Emergency Manipulation: A confederate staging a severe epileptic seizure, audible over headphones, choking and crying for help.
+- Experimental Groups & Quantitative Outcomes:
+  1. 2-person condition (Subject + Victim):
+     - Percentage helping: 85% (11 of 13)
+     - Mean latency time: 52 seconds
+  2. 3-person condition (Subject + Victim + 1 Bystander):
+     - Percentage helping: 62% (16 of 26)
+     - Mean latency time: 93 seconds
+  3. 6-person condition (Subject + Victim + 4 Bystanders):
+     - Percentage helping: 31% (4 of 13)
+     - Mean latency time: 166 seconds
+- Statistical Significance:
+  - F-ratio on speed of response: F = 8.09, p < .01.
+  - Overall difference in frequency of helping between 2-person and 6-person: Chi-square = 7.56, p < .01.

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <path d="M 100,20 C 145,20 180,55 180,100 C 180,145 145,180 100,180 C 55,180 20,145 20,100 C 20,55 52,24 95,20 C 98,20 100,22 99,25 C 97,29 50,45 42,95 C 34,142 72,168 102,168 C 138,168 165,138 165,100 C 165,65 135,38 100,38 C 96,38 94,33 97,31 C 105,27 125,23 140,28" 
+        fill="none" stroke="#2C3E50" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+</svg>

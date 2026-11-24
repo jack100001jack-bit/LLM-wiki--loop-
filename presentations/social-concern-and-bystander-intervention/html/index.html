@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>社會關懷與旁觀者介入：從集體冷漠到挺身守護｜日式和風學術簡報</title>
+<meta name="description" content="跨越半世紀的六篇經典文獻系統綜述：Darley1968, Latane1968, 盧亭榕2014, Agnew2014, 陳柏勳2021, 張思雨2025。">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="brand">
+    <div class="hanko-mini" title="社會關懷">印</div>
+    <div class="brand-text">
+      <span class="sub-kanji">社會心理 · 六篇文獻系統綜述</span>
+      <span class="brand-title">從集體冷漠到挺身守護：旁觀者介入研究</span>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="keyboard-hint">← → / 空白鍵 翻頁</span>
+    <button id="notes-toggle" class="btn" aria-controls="notes-panel" aria-expanded="false" title="開啟講者備註 (N)">
+      <span class="btn-icon">✎</span> 備註 <kbd>N</kbd>
+    </button>
+    <button id="fullscreen" class="btn" title="全螢幕播放 (F)">
+      <span class="btn-icon">⛶</span> 全螢幕 <kbd>F</kbd>
+    </button>
+    <button id="print" class="btn" title="列印全冊或另存 PDF">
+      <span class="btn-icon">🖨</span> 列印
+    </button>
+  </div>
+</header>
+
+<div class="progress-bar-container">
+  <div id="progress-bar" class="progress-bar" style="width: 11.11%;"></div>
+</div>
+
+<main id="viewport" aria-label="投影片展示區">
+<div id="stage">
+
+  <!-- ==================== SLIDE 1: 表紙 (COVER) ==================== -->
+  <section class="slide cover active" id="slide-1" aria-labelledby="title-1">
+    <div class="split-hero">
+      <div class="hero-text-side">
+        <div class="zen-header-row">
+          <span class="vertical-kanji-badge">社會・倫理</span>
+          <span class="zen-tag">Six-Paper Synthesis on Bystander Intervention</span>
+        </div>
+        <h1 id="title-1" class="main-title">
+          從集體冷漠到<br>
+          <span class="vermilion-highlight">挺身守護</span>
+        </h1>
+        <p class="hero-sub">
+          社會關懷、旁觀者效應與校園霸凌防制的六篇文獻系統綜述
+        </p>
+        <div class="washi-divider"></div>
+        <div class="hero-meta">
+          <div class="meta-row">
+            <span class="meta-k">涵蓋文獻</span>
+            <span class="meta-v">Darley (1968) · Latané (1968) · 盧亭榕 (2014) · Agnew (2014) · 陳柏勳 (2021) · 張思雨 (2025)</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k">核心演進</span>
+            <span class="meta-v">經典實驗奠基 $\rightarrow$ 歷史真相辨偽 $\rightarrow$ 親社會理論突破 $\rightarrow$ 本土大型霸凌實證 $\rightarrow$ 多維干預</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-side">
+        <div class="frame-japanese">
+          <img src="assets/zen-cover.jpg" alt="日本庭園與遠山禪意" class="japan-img">
+          <div class="hanko-seal-badge">
+            <img src="assets/hanko-seal.svg" alt="教學省察朱印" width="60" height="60">
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>學術研究知識庫 · 六篇文獻整合簡報</span>
+      <span class="page-num">第 壹 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 2: 經典奠基 · 其の壹 (癲癇發作實驗) ==================== -->
+  <section class="slide zen-slide" id="slide-2" aria-labelledby="title-2" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 經典奠基 · 其の壹
+          </div>
+          <h2 id="title-2">癲癇發作實驗：責任擴散的鐵證</h2>
+          <p class="section-lead">Darley & Latané (1968) · 隔絕視覺干擾下，純粹感知「同儕在場」對助人行為的壓制</p>
+        </div>
+        <div class="stat-compare-grid">
+          <div class="stat-box-column">
+            <div class="stat-badge blue-badge">2 人組（獨自一人）</div>
+            <div class="stat-big-num">85%</div>
+            <div class="stat-latency">平均延遲：<strong>52 秒</strong></div>
+            <p class="stat-note">13 人中 11 人在求救結束前立即衝出房間求助，最終通報率 100%。</p>
+          </div>
+          <div class="stat-box-column">
+            <div class="stat-badge gray-badge">3 人組（1名旁觀者）</div>
+            <div class="stat-big-num">62%</div>
+            <div class="stat-latency">平均延遲：<strong>93 秒</strong></div>
+            <p class="stat-note">感知有其他一人在線，求助反應顯著遲疑（$p < .05$）。</p>
+          </div>
+          <div class="stat-box-column alert-col">
+            <div class="stat-badge red-badge">6 人組（4名旁觀者）</div>
+            <div class="stat-big-num red-text">31%</div>
+            <div class="stat-latency">平均延遲：<strong>166 秒</strong></div>
+            <p class="stat-note">求助率暴跌至三分之一以下，延遲延長三倍（$F = 8.09, p < .01$）。</p>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>理論核心公式：</strong> 感知責任強度與在場人數成反比 $\text{Responsibility}_i = \frac{R_{\text{total}}}{N}$。未行動之負疚感被眾人均攤，造就集體不作為。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/ink-brush.jpg" alt="墨筆與書法宣紙" class="sidebar-photo">
+          <div class="img-caption">同儕在場 · 責任分散</div>
+        </div>
+        <div class="zen-quote-mini">
+          「受試者雙手顫抖出汗，證明集體冷漠並非無情，而是內在衝突與責任稀釋。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Darley1968-BystanderIntervention.md] 癲癇發作對講實驗</span>
+      <span class="page-num">第 貳 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 3: 經典奠基 · 其の貳 (冒煙房間實驗) ==================== -->
+  <section class="slide zen-slide" id="slide-3" aria-labelledby="title-3" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 經典奠基 · 其の貳
+          </div>
+          <h2 id="title-3">冒煙房間實驗：多元無知的集體麻木</h2>
+          <p class="section-lead">Latané & Darley (1968) · 面對情境模糊時，他人的「故作平靜」如何誤導個體將危險視而不見</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card">
+            <div class="card-num">75%</div>
+            <div class="card-text">
+              <h3>單獨一人情境（Alone Condition, n=24）</h3>
+              <p>房間通風口湧入濃烈白煙，<strong>75%</strong> 的受試者在 6 分鐘內主動離開房間向人員通報火警（中位數 2 分鐘內通報）。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">38%</div>
+            <div class="card-text">
+              <h3>三人真實受試者同處一室（3 Naive Bystanders, 8組）</h3>
+              <p>僅 <strong>38%</strong> 的房間有人通報！其餘 62% 的房間全組人彼此互看對方的鎮定神色，集體忍耐煙霧瀰漫直到實驗結束。</p>
+            </div>
+          </div>
+          <div class="zen-card alert-card">
+            <div class="card-num red-text">10%</div>
+            <div class="card-text">
+              <h3>一人搭配兩位冷漠假同夥（Passive Confederates, n=10）</h3>
+              <p>同夥被指示若無其事繼續填問卷，通報率崩跌至 <strong>10%</strong>（$p < .002$）。90% 的受試者一邊揉眼睛揮煙，一邊繼續埋頭做題。</p>
+            </div>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>獨立機率悖論：</strong> 若三人各自獨立判斷，通報機率理論應為 $1 - (1-0.75)^3 = 98.4\%$，實測僅 38%。證實「多元無知（Pluralistic Ignorance）」具備強大的群體抑制力。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/bamboo-mist.jpg" alt="煙雨迷霧中的竹林" class="sidebar-photo">
+          <div class="img-caption">如霧觀竹 · 多元無知</div>
+        </div>
+        <div class="zen-quote-mini">
+          「看見他人的平靜，個體主動說服自己『這不是真正的危險』。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Latane1968-GroupInhibition.md] 冒煙房間實驗 · 獨立機率檢驗</span>
+      <span class="page-num">第 參 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 4: 歷史與制度 · 其の參 (凱蒂案與報案門檻) ==================== -->
+  <section class="slide zen-slide" id="slide-4" aria-labelledby="title-4" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 歷史與制度 · 其の參
+          </div>
+          <h2 id="title-4">史實辨偽與台灣報案制度門檻</h2>
+          <p class="section-lead">盧亭榕 (2014)《科技大觀園》· 凱蒂案神話翻案與「多一事不如少一事」的司法心理阻礙</p>
+        </div>
+        <div class="shoji-matrix">
+          <div class="shoji-cell">
+            <div class="shoji-tag">科學史真相還原</div>
+            <h4>凱蒂·吉諾維斯案翻案（Manning et al., 2007）</h4>
+            <p>教科書常稱「38位目擊者冷眼看女子被殺」，實為紐約時報記者誇大與警方吃案延遲出警之掩飾。當晚實有鄰居報警，亦有婦女奔赴現場抱住受害者。集體冷漠非天生冷血，而是情境壓迫。</p>
+            <div class="verdict-bar dark-bar">辨偽：破除「人性本惡冷血」的誤讀</div>
+          </div>
+          <div class="shoji-cell">
+            <div class="shoji-tag">臺灣社會調查實證</div>
+            <h4>對司法程序的「麻煩恐懼」</h4>
+            <p>引述治安滿意度調查，民眾目擊車禍或暴力不報警，主要源於擔心日後需去警局作筆錄或出庭作證的「程序負擔」，衍生「多一事不如少一事」防衛。</p>
+            <div class="verdict-bar red-bar">制度破解：撥打110現場報案免做筆錄</div>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>制度性啟發：</strong> 消除旁觀者的「程序恐懼與社會成本」，是讓責任擴散在現實生活中失效的關鍵切入點。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/washi-paper.jpg" alt="傳統和紙與古代書卷" class="sidebar-photo">
+          <div class="img-caption">史實辨偽 · 制度消阻</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Lu2014-BystanderReporting.md] · Manning et al. (2007) American Psychologist</span>
+      <span class="page-num">第 肆 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 5: 理論突破 · 其の肆 (社會關懷理論) ==================== -->
+  <section class="slide zen-slide" id="slide-5" aria-labelledby="title-5" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 理論突破 · 其の肆
+          </div>
+          <h2 id="title-5">社會關懷理論：超越單純自利假設</h2>
+          <p class="section-lead">Robert Agnew (2014) *Criminology* · 人類演化賦予的四大親社會生物本能</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card">
+            <div class="card-num">壹</div>
+            <div class="card-text">
+              <h3>關懷他人福祉（Care for Others）</h3>
+              <p>天生的情感同理（Affective Empathy）與同情本能，驅使個體主動希望減輕他人受創的痛苦。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">貳</div>
+            <div class="card-text">
+              <h3>親密連結與合作偏好（Cooperation & Ties）</h3>
+              <p>渴望建立穩定互惠的人際關係網絡，重視群體信任與協作價值，排斥背叛與孤立。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">參</div>
+            <div class="card-text">
+              <h3>遵循道德直覺（Moral Intuitions）</h3>
+              <p>天生對公平正義、互惠對等與「避免傷害無辜」具備直覺式倫理敏感度，違反時會產生強烈道德懲罰感。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">肆</div>
+            <div class="card-text">
+              <h3>遵從社會常模（Conformity to Norms）</h3>
+              <p>自發融入社會公序良俗，在健康常模下能強力抑制攻擊與越軌行為。</p>
+            </div>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>形式化親社會效用：</strong> $U_i = (1-\alpha_i)\pi_{\text{self}} + \alpha_i \sum w_{ij}\pi_{\text{other},j} - \beta_i \Phi(\text{Moral})$。當 $\alpha_i$ 與道德直覺夠強時，內在驅動力能直接抗衡外部情境壓力。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/torii-stairs.jpg" alt="京都鳥居深山石階" class="sidebar-photo">
+          <div class="img-caption">本性非私 · 關懷相伴</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Agnew2014-SocialConcern.md] 社會關懷理論 · [concepts/social-concern-theory.md]</span>
+      <span class="page-num">第 伍 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 6: 本土實證 · 其の伍 (高雄高中職霸凌調查) ==================== -->
+  <section class="slide zen-slide" id="slide-6" aria-labelledby="title-6" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 本土實證 · 其の伍
+          </div>
+          <h2 id="title-6">高中職霸凌調查：親社會介入的分流機制</h2>
+          <p class="section-lead">陳柏勳 (2021) · 高雄市 1,100 名高中職生分層抽樣，Agnew 理論在臺灣教育現場的驗證</p>
+        </div>
+        <div class="two-col-flow">
+          <div class="flow-panel">
+            <div class="panel-badge">校園霸凌旁觀盛行率 (可複選)</div>
+            <div class="point-item">
+              <strong>言語霸凌：75.9%</strong> ｜ <strong>關係排擠：34.6%</strong><br>
+              <strong>肢體暴力：18.2%</strong> ｜ <strong>網路霸凌：11.5%</strong>
+              <p>超過四分之三學生是霸凌旁觀者，其反應決定事件走向。</p>
+            </div>
+            <div class="point-item">
+              <strong>精細分流機制（迴歸方程式顯著 F=46.82, p < .001）：</strong>
+              <p><strong>1. 道德直覺（$\beta = .285, p < .001$）</strong>：專門驅動面對「肢體重度暴力」時的冒險直接制止；<br>
+              <strong>2. 情感同理（$\beta = .314, p < .001$）</strong>：專門驅動面對「言語與關係排擠」時的事後私下安慰。</p>
+            </div>
+          </div>
+          <div class="stat-sidebar-japanese">
+            <div class="stat-box-jp">
+              <span class="stat-jp-label">調查樣本</span>
+              <span class="stat-jp-num">1,100 <small>人</small></span>
+              <span class="stat-jp-desc">高雄高中職分層抽樣</span>
+            </div>
+            <div class="stat-box-jp">
+              <span class="stat-jp-label">量表信度</span>
+              <span class="stat-jp-num">.915</span>
+              <span class="stat-jp-desc">社會關懷量表 Cronbach's α</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/tea-ceremony.jpg" alt="日式茶道茶盞" class="sidebar-photo">
+          <div class="img-caption">實地調研 · 循道撫心</div>
+        </div>
+        <div class="zen-quote-mini">
+          「重度暴力靠道德直覺挺身，輕度排擠靠情感同理撫慰。」
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Chen2021-BystanderBullying.md] · [entities/kaohsiung-high-school-sample.md]</span>
+      <span class="page-num">第 陸 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 7: 角色分化 · 其の陸 (欺凌場域多維架構) ==================== -->
+  <section class="slide zen-slide" id="slide-7" aria-labelledby="title-7" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label">
+            <span class="vermilion-dot"></span> 角色分化 · 其の陸
+          </div>
+          <h2 id="title-7">欺凌生態：旁觀者三大角色與多維治理</h2>
+          <p class="section-lead">張思雨 (2025) *Advances in Psychology* · 突破單一維度，建構「認知–情境–文化」干預體系</p>
+        </div>
+        <div class="cards-stack">
+          <div class="zen-card alert-card">
+            <div class="card-num red-text">助</div>
+            <div class="card-text">
+              <h3>助推者 / 協助者 (Reinforcers & Assistants)</h3>
+              <p>起鬨、嘲弄、按讚轉發、圍觀助威。為霸凌者提供社會權力回饋，讓受凌者陷入極度孤立無援。</p>
+            </div>
+          </div>
+          <div class="zen-card">
+            <div class="card-num">局</div>
+            <div class="card-text">
+              <h3>局外者 / 冷眼旁觀者 (Outsiders)</h3>
+              <p>假裝沒看見、迅速走開、保持沉默。在網路匿名性下責任擴散倍增，客觀上促成了暴力常態化。</p>
+            </div>
+          </div>
+          <div class="zen-card warm-card">
+            <div class="card-num tea-num">護</div>
+            <div class="card-text">
+              <h3>保護者 / 守護者 (Defenders & Upstanders)</h3>
+              <p>當場喝斥制止、私下陪伴撫慰、迅速通報求援。有效縮短霸凌時長，大幅降低受害學生心理創傷。</p>
+            </div>
+          </div>
+        </div>
+        <div class="zen-note-box">
+          <strong>三階層治理體系：</strong> 個體層面（提升共情與效能感） $\rightarrow$ 情境層面（建立安全匿名檢舉、阻斷網絡擴散） $\rightarrow$ 文化層面（班級正義常模）。
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/bonsai-tree.jpg" alt="松柏盆栽修剪" class="sidebar-photo">
+          <div class="img-caption">角色分化 · 枝條待修</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[sources/Zhang2025-BystanderEffect.md] 旁觀者效應多維架構</span>
+      <span class="page-num">第 柒 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 8: 綜合對策 · 其の柒 (整合模型與教育實踐) ==================== -->
+  <section class="slide zen-slide" id="slide-8" aria-labelledby="title-8" hidden>
+    <div class="slide-layout-sidebar">
+      <div class="content-main">
+        <div class="slide-title-area">
+          <div class="chapter-label green-label">
+            <span class="green-dot"></span> 綜合對策 · 其の柒
+          </div>
+          <h2 id="title-8">博弈整合模型與學校教育實踐</h2>
+          <p class="section-lead">六大文獻交匯：以制度降低情境成本，以教育強化內在親社會動力</p>
+        </div>
+        <div class="solution-boxes-jp">
+          <div class="sol-box-item">
+            <div class="sol-idx">壹</div>
+            <div class="sol-desc">
+              <h4>博弈決策模型：$\text{Logit}(P) = \text{內在社會關懷} - \text{外部情境壓制}$</h4>
+              <p>挺身介入機率取決於「同理心與道德直覺」能否超越「人數擴散 $\gamma \ln N$ ＋ 報復威脅 $\lambda\text{Threat}$」。</p>
+            </div>
+          </div>
+          <div class="sol-box-item">
+            <div class="sol-idx">貳</div>
+            <div class="sol-desc">
+              <h4>引進 SEL 與 SEE Learning（社會情緒與倫理學習）</h4>
+              <p>深化陳柏勳與張思雨之倡議，在正規課程中融入同理心訓練與倫理辨別，培育學生直覺式的道德勇氣。</p>
+            </div>
+          </div>
+          <div class="sol-box-item">
+            <div class="sol-idx">參</div>
+            <div class="sol-desc">
+              <h4>校園防霸凌安全網絡：破除「告密者」污名</h4>
+              <p>借鑑盧亭榕對司法程序的分析，學校必須建立透明、免於報復恐懼的匿名保護機制，由校方承擔安全底線。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="visual-sidebar">
+        <div class="sidebar-img-wrapper">
+          <img src="assets/japan-sunset.jpg" alt="暮色日本寺院" class="sidebar-photo">
+          <div class="img-caption">情境抗衡 · 制度護航</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>對照 Wiki：[syntheses/SocialConcern-vs-BystanderEffect.md] 整合博弈模型</span>
+      <span class="page-num">第 捌 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 9: 結び (終章反思) ==================== -->
+  <section class="slide conclusion-slide" id="slide-9" aria-labelledby="title-9" hidden>
+    <div class="conclusion-inner">
+      <div class="zen-crest">
+        <img src="assets/enso-brush.svg" alt="禪意圓相" class="enso-img">
+      </div>
+      <div class="conclusion-content-box">
+        <span class="zen-sub-badge">結び · 終章反思</span>
+        <h2>集體冷漠是情境的牢籠，<br>社會關懷是破局的鑰匙</h2>
+        <div class="quote-washi">
+          <p class="quote-main">
+            「半個世紀的研究告訴我們：單純指責旁觀者的冷漠無濟於事。<br>
+            唯有藉由教育厚植學生的道德直覺與同理心，並藉由安全制度打破沉默，<br>
+            我們才能將每一位被動的局外人，轉化為守護彼此的正義力量。」
+          </p>
+        </div>
+        <div class="references-jp">
+          <span class="ref-lead">六大文獻學術溯源致敬：</span>
+          <div class="ref-pills-row">
+            <span class="jp-pill">Darley & Latané (1968) 癲癇發作責任擴散</span>
+            <span class="jp-pill">Latané & Darley (1968) 冒煙房間多元無知</span>
+            <span class="jp-pill">盧亭榕 (2014) 史實翻案與報案門檻</span>
+            <span class="jp-pill">Robert Agnew (2014) 社會關懷理論</span>
+            <span class="jp-pill">陳柏勳 (2021) 台灣高中職霸凌調查</span>
+            <span class="jp-pill">張思雨 (2025) 欺凌多維干預體系</span>
+          </div>
+        </div>
+      </div>
+      <div class="conclusion-art">
+        <div class="sunset-frame">
+          <img src="assets/zen-cover.jpg" alt="庭園清流" class="sunset-photo">
+          <div class="hanko-bottom">
+            <img src="assets/hanko-seal.svg" alt="教學省察朱印" width="65" height="65">
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span><a href="../../../wiki/index.md">開啟學術 Wiki 內容索引</a> · 社會關懷與旁觀者介入專題</span>
+      <span class="page-num">第 玖 頁 ／ 全 九 頁</span>
+    </footer>
+  </section>
+
+</div>
+</main>
+
+<aside id="notes-panel" class="notes-panel" aria-label="講者備註面板" hidden>
+  <div class="notes-header">
+    <div class="notes-title-wrap">
+      <span class="notes-hanko">註</span>
+      <h3>講者備註 (Speaker Notes)</h3>
+    </div>
+    <button id="notes-close" class="btn-close" aria-label="關閉備註">✕</button>
+  </div>
+  <div id="notes-content" class="notes-body">
+    <!-- 動態填入備註內容 -->
+  </div>
+</aside>
+
+<nav class="nav-controls" aria-label="簡報頁面導航">
+  <button id="prev-btn" class="nav-btn" title="上一頁 (←)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div class="page-indicator">
+    <span id="current-slide">1</span> <span class="divider">/</span> <span id="total-slides">9</span>
+  </div>
+  <button id="next-btn" class="nav-btn" title="下一頁 (→)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+form.antibot * :not(.antibot-message) { display: none !important; }
+Social Concern and Crime: Moving Beyond the Aaaumption of Simple Self-Interest | Office of Justice Programs
+Skip to main content
+An official website of the United States government, Department of Justice.
+Here's how you know
+Here's how you know
+Official websites use .gov
+A .gov website belongs to an official government organization in the United States.
+Secure .gov websites use HTTPS
+A lock (
+LockA locked padlock
+) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+Menu
+Program Offices
+Program Offices
+Bureau of Justice Assistance
+Bureau of Justice Statistics
+National Institute of Justice
+Office for Victims of Crime
+Office of Juvenile Justice and Delinquency Prevention
+Office of Sex Offender Sentencing, Monitoring, Apprehending, Registering, and Tracking
+News Center
+News Center
+JustGrants News & Updates
+Justice Programs News & Funding
+Media Inquiries
+Multimedia
+News Releases
+Publications
+Social Media
+Speeches
+Grants/Funding
+Grants/Funding
+Find Opportunities
+Apply for Funding
+Manage Awards
+View Awards
+For Congress
+NCJRS Library
+NCJRS Library
+Library Search
+Tutorial/FAQs
+OJP Publications
+Topics
+Topics
+Civil Rights
+Corrections
+Courts
+Crime Prevention
+Drugs & Substance Use
+Forensic Sciences
+Justice System
+Juvenile Justice
+Law Enforcement
+Mental Health
+Research, Statistics & Evaluation
+Sex Offender Management
+Sexual Assault Awareness
+Tribal Justice
+Victims of Crime
+Training
+Training
+Justice Events
+Financial Management and Support Center (FMSC)
+Tribal Financial Management Center (TFMC)
+Financial Management Resource Center (FMRC)
+Financial Management Training (GFMTS)
+About Us
+Contact Us
+Careers
+Subscribe
+Share
+FacebookXLinkedInRedditPinterestEmail
+Home
+NCJRS Virtual Library
+The Virtual Library houses over 235,000 criminal justice resources, including all known OJP works.
+Click here to search the NCJRS Virtual Library
+Social Concern and Crime: Moving Beyond the Aaaumption of Simple Self-Interest
+NCJ Number
+246498
+Journal
+Criminology Volume: 52 Issue: 1 Dated: February 2014 Pages: 1-32
+DOI
+10.1111/1745-9125.12031
+Author(s)
+Robert Agnew
+Date Published
+February 2014
+Length
+33 pages
+Annotation
+Most leading crime theories and crime-control policies are based on the assumption that people are self-interested.
+Abstract
+Most leading crime theories and crime-control policies are based on the assumption that people are self-interested. But recent work in a variety of fields has challenged this assumption, suggesting that people are both self-interested and socially concerned. Social concern involves biologically based inclinations that sometimes lead people to give more consideration to others than to their own interests. These inclinations include caring about others, forming close ties to and cooperating with others, following certain moral intuitions, and conforming. This article describes the nature of and evidence for social concern, as well as the ways in which social factors shape social concern. The article then presents a theory of social concern and crime. Social concern has direct, indirect, mediating, and conditioning effects on crime. Although social concern generally reduces the likelihood of crime, it has little effect on or increases crime under certain conditions. Abstract published by arrangement with Wiley.
+Additional Details
+Publication Format
+Article
+Publication Type
+Report (Study/Research)
+Language
+English
+Country
+United States of America
+Downloads
+PDF
+HTML
+Availability
+Find in a Library
+Related Topics
+Crime causes theory
+Crime control theory
+Crime
+Crime control policies
+Offenses
+Top
+Office of Justice Programs
+MORE TOPICS
+File a Civil Rights Complaint
+File a DOJ OIG Complaint
+File an EEO Complaint
+Find a Career
+Submit an OJP FOIA Request
+NEWS CENTER
+Media Inquiries
+Multimedia
+News Releases
+Speeches
+OTHER RESOURCES
+Archive
+For Employees
+View OJP Grant Awards
+OJP Response Center
+State Administering Agencies
+Facebook
+X
+YouTube
+999 N. Capitol St., NE, Washington, DC  20531
+Secondary Footer link menu
+Accessibility
+File Whistleblower Complaint
+Plain Language
+Privacy Policy
+Legal Policies and Disclaimer
+No FEAR Act
+Freedom of Information Act
+USA.gov
+Justice.gov
+{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/1312406","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"gtag":{"tagId":"","otherIds":[],"events":[],"additionalConfigInfo":[]},"ajaxPageState":{"libraries":"eJxtUVFyxCAIvZAbv3oeB4EmZolkRGebnr4mk2x3O_0QeQ8EeUDGSctsHk5nwGZVFxebj23AifHOxXVDqWr5CLxEJmIKqLlyrr7ZgywAohZKmofPcgTo-SakTD0xiuLdv_gOBcw2H8H48hc2g5HN9WrsqbQVZKgQhScG2j-y81nLApK-2ZHOwSYoKY_-xXf8VSXl-1XhhG5UHYVDhdGP3fzFA8zw9U4uTmDTVkNsSfoHfH0oqgRjrH1al3Eu1tvquva-AaFU_w_ndF59lMY3yHQbVehg-rnu2y7DzeomffqOwyXfuZlfhd-jT5V7vIuXYpJUtyOHoMKhnfl3eETXFiUh7FP4KREH0kcWBQoJzybGUHDypyDY12SbVV6Olf0AW4TfGw","theme":"ojp","theme_token":null},"ajaxTrustedUrl":[],"gtm":{"tagId":null,"settings":{"GTM-5KXJ326":{"data_layer":"dataLayer","include_environment":false}},"tagIds":["GTM-5KXJ326"]},"anchorjs":{"selector":".block--body.block-layout-builder h2:not(.usa-accordion__heading), .block--body.block-layout-builder h3, .block--body.block-layout-builder h4, .block--body.block-layout-builder h5, .block-inline-blocktext.block-layout-builder h3, .block-inline-blocktext.block-layout-builder h4, .block-inline-blocktext.block-layout-builder h5, .block-ojp-taxonomy h3, .block-ojp-core h3, .block--field-faq-sections h3, .block-crimesolutions-content-block h3, .block-ojp-core h3, .view-program-practices-listing-alpha h2, .page-node-type-microsite-subpage .block-page-title-block h1, .block-views-blockvideos-multimedia-block h2, .block-inline-blocktext.block-layout-builder h2:not(.usa-accordion__heading), .block-crimesolutions-content-block h3"},"bu":{"_core":{"default_config_hash":"hHRgRa8uaUJPBEvzD2uaerY4Z9xdbV4glRDRNp8euEE"},"notify_ie":12,"notify_firefox":56,"notify_opera":49,"notify_safari":10,"notify_chrome":62,"insecure":false,"unsupported":false,"mobile":false,"visibility_type":"hide","visibility_pages":"admin\/*","source":"\/\/browser-update.org\/update.min.js","show_source":"","position":"top","text_override":"{brow_name} is no longer supported. Some features of this site may not display correctly.","reminder":null,"reminder_closed":null,"new_window":false,"url":"","no_close":false,"test_mode":false},"ojp_search":{"search_no_query_text":"Your search yielded no results."},"ajax":[],"user":{"uid":0,"permissionsHash":"1bc9e27be9ab841b78b33aa1d59c852fed13209e824e81a42a0fe1b4d7fa76d6"}}

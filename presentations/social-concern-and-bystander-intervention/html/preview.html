@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>六篇文獻系統綜述：日式和風簡報互動預覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Shippori+Mincho:wght@500;700&display=swap');
+    
+    :root {
+      --washi: #F7F5F0;
+      --sumi: #202428;
+      --sumi-light: #5A626A;
+      --vermilion: #BD3A2C;
+      --vermilion-soft: #FDF2F0;
+      --konjo: #203346;
+      --konjo-soft: #F0F4F8;
+      --matcha: #4E6351;
+      --matcha-soft: #EFF5F1;
+      --gold: #A67C43;
+      --border-ink: #E5E0D8;
+    }
+
+    body {
+      font-family: 'Shippori Mincho', 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', serif;
+      background-color: var(--washi);
+      color: var(--sumi);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hanko {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--vermilion);
+      color: var(--vermilion);
+      font-weight: 900;
+      background: var(--vermilion-soft);
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    .slide-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    .slide-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D8D2C7;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F5F0] text-[#202428] p-3 md:p-6 min-h-screen flex flex-col items-center justify-center select-none">
+
+  <!-- Container -->
+  <div class="w-full max-w-4xl mx-auto bg-white rounded-xl shadow-lg border border-[#E5E0D8] overflow-hidden flex flex-col">
+    
+    <!-- Top Navigation Toolbar -->
+    <div class="bg-[#FAF9F6] border-b border-[#E5E0D8] px-4 py-3 flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-3">
+        <span class="hanko w-7 h-7 text-xs" title="社會關懷">印</span>
+        <div>
+          <div class="text-[10px] text-[#A67C43] tracking-widest font-semibold">六篇文獻系統綜述 · 日式和風美學</div>
+          <div class="text-xs md:text-sm font-bold text-[#202428]">從集體冷漠到挺身守護：旁觀者介入研究</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-[#F0EDE6] rounded-lg p-1 border border-[#E2DDD5]">
+          <button id="prevBtn" onclick="prevSlide()" class="px-2.5 py-1 text-xs font-semibold rounded hover:bg-white text-[#202428] transition disabled:opacity-30 disabled:cursor-not-allowed">
+            ← 前一頁
+          </button>
+          <span id="slideCounter" class="px-2 text-xs font-mono font-bold text-[#BD3A2C]">1 / 9</span>
+          <button id="nextBtn" onclick="nextSlide()" class="px-2.5 py-1 text-xs font-semibold rounded hover:bg-white text-[#202428] transition disabled:opacity-30 disabled:cursor-not-allowed">
+            後一頁 →
+          </button>
+        </div>
+        <button onclick="toggleNotes()" id="notesBtn" class="px-3 py-1 text-xs font-semibold rounded-lg border border-[#E2DDD5] bg-[#F7F5F0] hover:bg-[#EFECE5] text-[#5A626A] flex items-center gap-1">
+          <span>✎</span> 講者備註
+        </button>
+        <a href="index.html" class="px-3 py-1 text-xs font-semibold rounded-lg border border-[#BD3A2C] bg-[#FDF2F0] hover:bg-[#FCE7E4] text-[#BD3A2C] flex items-center gap-1" title="切換至全螢幕播放版">
+          <span>⛶</span> 全螢幕版
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Pill Selector -->
+    <div class="bg-[#F4F1EA] px-4 py-2 border-b border-[#E8E3DA] overflow-x-auto flex items-center gap-1.5 custom-scrollbar text-[11px]">
+      <span class="text-[#7D848C] text-[10px] font-semibold whitespace-nowrap mr-1">頁次：</span>
+      <button onclick="goToSlide(1)" class="pill-btn px-2.5 py-1 rounded bg-[#BD3A2C] text-white font-bold whitespace-nowrap shadow-sm" data-idx="1">1. 表紙</button>
+      <button onclick="goToSlide(2)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="2">2. 癲癇實驗 (1968)</button>
+      <button onclick="goToSlide(3)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="3">3. 冒煙實驗 (1968)</button>
+      <button onclick="goToSlide(4)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="4">4. 凱蒂案翻案 (2014)</button>
+      <button onclick="goToSlide(5)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="5">5. 社會關懷 (2014)</button>
+      <button onclick="goToSlide(6)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="6">6. 高雄調查 (2021)</button>
+      <button onclick="goToSlide(7)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="7">7. 角色分化 (2025)</button>
+      <button onclick="goToSlide(8)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="8">8. 綜合博弈模型</button>
+      <button onclick="goToSlide(9)" class="pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap" data-idx="9">9. 結語反思</button>
+    </div>
+
+    <!-- Main Slide Content Viewer -->
+    <div class="p-6 md:p-8 bg-[#FAF9F6] min-h-[380px] flex flex-col justify-between">
+
+      <!-- Slide 1: 表紙 -->
+      <div id="slide-1" class="slide-pane active">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#BD3A2C] text-white text-[10px] tracking-widest px-2 py-0.5 rounded font-bold">社會・倫理</span>
+              <span class="text-xs text-[#A67C43] font-semibold">Six-Paper Synthesis on Bystander Intervention</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-black text-[#202428] leading-tight">
+              從集體冷漠到<br>
+              <span class="text-[#BD3A2C]">挺身守護</span>
+            </h1>
+            <p class="text-sm text-[#5A626A] leading-relaxed">
+              社會關懷、旁觀者效應與校園霸凌防制的六篇文獻系統綜述。<br>
+              跨越半個世紀的心理學、社會學與犯罪學實證對話。
+            </p>
+            <div class="pt-3 border-t border-[#E8E3DA] flex flex-wrap gap-4 text-xs text-[#7D848C]">
+              <div><strong class="text-[#202428]">經典奠基：</strong>Darley & Latané (1968)</div>
+              <div><strong class="text-[#202428]">理論革命：</strong>Agnew (2014)</div>
+              <div><strong class="text-[#202428]">本土實證：</strong>陳柏勳 (2021) N=1,100</div>
+            </div>
+          </div>
+          <div class="md:col-span-4 bg-[#F2EFE9] border border-[#E0DAD0] rounded-xl p-4 text-center space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full border-2 border-[#BD3A2C] flex items-center justify-center text-[#BD3A2C] text-xl font-black bg-[#FDF2F0]">
+              和
+            </div>
+            <div class="text-xs font-bold text-[#202428]">學術研究 · 系統編譯</div>
+            <div class="text-[11px] text-[#7D848C]">
+              從實驗室裡的多元無知<br>走向校園正義的守護者
+            </div>
+            <div class="inline-block border border-[#BD3A2C] text-[#BD3A2C] text-[10px] px-2 py-0.5 rounded font-mono">
+              教學·省察
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: 癲癇實驗 -->
+      <div id="slide-2" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#203346] text-white px-2 py-0.5 rounded font-bold">經典奠基 · 其の壹</span>
+              <span class="text-xs text-[#5A626A]">Darley & Latané (1968)</span>
+            </div>
+            <span class="text-xs font-bold text-[#BD3A2C]">責任擴散 (Diffusion of Responsibility)</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">隔間對講機實驗：同儕在場引發的集體沉寂</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white p-3 rounded-lg border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-xs text-[#7D848C]">1 對 1（單獨在場）</div>
+              <div class="text-2xl font-black text-[#4E6351] my-1">85%</div>
+              <div class="text-[11px] text-[#5A626A]">平均反應：52 秒</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-xs text-[#7D848C]">3 人團體（2 名旁觀者）</div>
+              <div class="text-2xl font-black text-[#A67C43] my-1">62%</div>
+              <div class="text-[11px] text-[#5A626A]">平均反應：93 秒</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-[#BD3A2C]/30 bg-[#FDF2F0] text-center shadow-sm">
+              <div class="text-xs text-[#BD3A2C] font-semibold">6 人團體（4 名在場旁觀者）</div>
+              <div class="text-2xl font-black text-[#BD3A2C] my-1">31%</div>
+              <div class="text-[11px] text-[#BD3A2C]">平均反應：166 秒（拖長 3 倍）</div>
+            </div>
+          </div>
+          <div class="bg-[#F0F4F8] border-l-4 border-[#203346] p-3 rounded text-xs text-[#203346] leading-relaxed">
+            <strong>核心理論機制：</strong>當旁觀者人數增加時，個人自覺承受的道德責任感被等比例稀釋均攤（$\Delta \text{Responsibility} \propto \frac{1}{n}$），導致「反正別人會救」的心理惰性。
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: 冒煙實驗 -->
+      <div id="slide-3" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#203346] text-white px-2 py-0.5 rounded font-bold">經典奠基 · 其の貳</span>
+              <span class="text-xs text-[#5A626A]">Latané & Darley (1968)</span>
+            </div>
+            <span class="text-xs font-bold text-[#A67C43]">多元無知 (Pluralistic Ignorance)</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">冒煙房間實驗：視而不見的集體誤導</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white p-3 rounded-lg border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-xs text-[#7D848C]">單獨一人在房間</div>
+              <div class="text-2xl font-black text-[#4E6351] my-1">75%</div>
+              <div class="text-[11px] text-[#5A626A]">4 分鐘內主動通報</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-xs text-[#7D848C]">三人真實受試者</div>
+              <div class="text-2xl font-black text-[#A67C43] my-1">38%</div>
+              <div class="text-[11px] text-[#5A626A]">理論預期應達 98.4%</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-[#BD3A2C]/30 bg-[#FDF2F0] text-center shadow-sm">
+              <div class="text-xs text-[#BD3A2C] font-semibold">兩名冷漠同夥在場</div>
+              <div class="text-2xl font-black text-[#BD3A2C] my-1">10%</div>
+              <div class="text-[11px] text-[#BD3A2C]">90% 揉眼忍受濃煙繼續答題</div>
+            </div>
+          </div>
+          <div class="bg-[#EFF5F1] border-l-4 border-[#4E6351] p-3 rounded text-xs text-[#4E6351] leading-relaxed">
+            <strong>獨立性悖論與群體抑制：</strong>在模糊危機中，每個人都在觀察他人的表面反應；所有人刻意掩飾驚慌以維持得體，形成假象：「既然大家都沒反應，一定沒危險」。
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: 凱蒂案翻案 -->
+      <div id="slide-4" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#A67C43] text-white px-2 py-0.5 rounded font-bold">歷史與制度 · 其の參</span>
+              <span class="text-xs text-[#5A626A]">盧亭榕 (2014) 科技大觀園</span>
+            </div>
+            <span class="text-xs font-bold text-[#BD3A2C]">史實翻案與制度阻力</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">Kitty Genovese 迷思翻案與臺灣 110 報案門檻</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] space-y-2 shadow-sm">
+              <div class="text-xs font-bold text-[#BD3A2C] flex items-center gap-1">
+                <span>✕</span> 歷史神話破除（Manning et al., 2007）
+              </div>
+              <p class="text-xs text-[#5A626A] leading-relaxed">
+                《紐約時報》當年宣稱「38 名紐約市民冷血旁觀」，經現代嚴謹考證證實為<strong>記者過度誇大與警方推託責任</strong>。當晚確有鄰居高聲喝止並通報警察，甚至有婦女衝下樓陪伴受害者至救護車抵達。
+              </p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] space-y-2 shadow-sm">
+              <div class="text-xs font-bold text-[#203346] flex items-center gap-1">
+                <span>✓</span> 臺灣民眾不報案的真實癥結
+              </div>
+              <p class="text-xs text-[#5A626A] leading-relaxed">
+                盧亭榕指出，臺灣民眾見義不為往往非出自「無情冷酷」，而是<strong>對司法程序的恐懼</strong>（害怕被叫去警察局做筆錄、日後出庭作證招致報復）。推廣「110 報案現場免筆錄」是降低阻力的關鍵。
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#FAF9F6] border border-[#DDD7CD] p-3 rounded text-xs text-[#5A626A]">
+            <strong>啟示：</strong>消除旁觀者效應不能僅靠道德說教，必須從制度面掃除報警與介入的法律程序成本與安全恐懼。
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: 社會關懷理論 -->
+      <div id="slide-5" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#BD3A2C] text-white px-2 py-0.5 rounded font-bold">理論突破 · 其の肆</span>
+              <span class="text-xs text-[#5A626A]">Robert Agnew (2014) Criminology</span>
+            </div>
+            <span class="text-xs font-bold text-[#203346]">社會關懷理論 (Social Concern Theory)</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">超越單純自利假設：親社會本能與演化稟賦</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div class="bg-white p-3 rounded border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-lg font-black text-[#BD3A2C] mb-1">01</div>
+              <div class="text-xs font-bold text-[#202428]">關懷他人福祉</div>
+              <div class="text-[10px] text-[#7D848C] mt-1">同理心、悲憫他人受苦</div>
+            </div>
+            <div class="bg-white p-3 rounded border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-lg font-black text-[#203346] mb-1">02</div>
+              <div class="text-xs font-bold text-[#202428]">親密與合作</div>
+              <div class="text-[10px] text-[#7D848C] mt-1">群體連帶、互惠互助</div>
+            </div>
+            <div class="bg-white p-3 rounded border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-lg font-black text-[#4E6351] mb-1">03</div>
+              <div class="text-xs font-bold text-[#202428]">道德直覺感受</div>
+              <div class="text-[10px] text-[#7D848C] mt-1">對不公與傷害的內在痛感</div>
+            </div>
+            <div class="bg-white p-3 rounded border border-[#E5E0D8] text-center shadow-sm">
+              <div class="text-lg font-black text-[#A67C43] mb-1">04</div>
+              <div class="text-xs font-bold text-[#202428]">社會規範遵從</div>
+              <div class="text-[10px] text-[#7D848C] mt-1">維繫社群公平與秩序</div>
+            </div>
+          </div>
+          <div class="bg-[#FDF2F0] border border-[#BD3A2C]/20 p-3 rounded text-xs text-[#BD3A2C] leading-relaxed">
+            <strong>親社會效用方程式：</strong>$U_i(\text{Intervention}) = V_{\text{moral}}(\text{道德直覺}) + V_{\text{empathy}}(\text{同理福祉}) - C_{\text{risk}}(\text{情境代價})$。<br>
+            當內在道德懲罰大於外在風險時，人類會自發選擇違背單純自利、挺身守護弱者。
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: 高雄調查 -->
+      <div id="slide-6" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#4E6351] text-white px-2 py-0.5 rounded font-bold">本土實證 · 其の伍</span>
+              <span class="text-xs text-[#5A626A]">陳柏勳 (2021) 高雄高中職調查</span>
+            </div>
+            <span class="text-xs font-bold text-[#4E6351]">N = 1,100 大樣本實證</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">親社會因應的精細分流：道德直覺 vs 情感同理</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-lg border-t-4 border-[#BD3A2C] border-x border-b border-[#E5E0D8] shadow-sm space-y-2">
+              <div class="text-xs font-bold text-[#BD3A2C]">▶ 肢體暴力危機：道德直覺驅動</div>
+              <div class="text-sm font-black text-[#202428]">直接干預行為（喝止、制止、求救）</div>
+              <p class="text-xs text-[#5A626A] leading-relaxed">
+                多元迴歸分析顯示，在肢體暴力等急性危險情境中，<strong>「道德直覺」</strong>具有最強顯著預測力（$\beta = .285, p < .001$）。學生冒著受傷風險介入，全憑瞬間爆發的道德正義感。
+              </p>
+            </div>
+            <div class="bg-white p-4 rounded-lg border-t-4 border-[#203346] border-x border-b border-[#E5E0D8] shadow-sm space-y-2">
+              <div class="text-xs font-bold text-[#203346]">▶ 言語與關係排擠：情感同理驅動</div>
+              <div class="text-sm font-black text-[#202428]">私下撫慰行為（傾聽、陪伴、支持）</div>
+              <p class="text-xs text-[#5A626A] leading-relaxed">
+                面對冷暴力、造謠與孤立，<strong>「情感同理心」</strong>最具預測力（$\beta = .314, p < .001$）。青少年感知到受害者的心理孤立，轉而在事後提供高情感密度的安慰。
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#FAF9F6] border border-[#DDD7CD] p-2.5 rounded text-xs text-[#7D848C] flex justify-between">
+            <span>目睹言語霸凌盛行率：<strong class="text-[#202428]">75.9%</strong></span>
+            <span>目睹關係霸凌盛行率：<strong class="text-[#202428]">34.6%</strong></span>
+            <span>量表信度：<strong class="text-[#202428]">Cronbach's α = .915</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: 角色分化 -->
+      <div id="slide-7" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#203346] text-white px-2 py-0.5 rounded font-bold">角色分化 · 其の陸</span>
+              <span class="text-xs text-[#5A626A]">張思雨 (2025) 心理學進展</span>
+            </div>
+            <span class="text-xs font-bold text-[#A67C43]">欺凌場域多維生態</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">霸凌現場三大陣營與網路時代的冷漠倍增</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white p-3 rounded-lg border-l-4 border-[#BD3A2C] border-[#E5E0D8] shadow-sm">
+              <div class="text-xs font-bold text-[#BD3A2C]">助推者 / 協助者</div>
+              <div class="text-[11px] text-[#5A626A] mt-1 leading-relaxed">
+                起鬨大笑、拍照錄影轉發。給予霸凌者「社會權力回饋」，是使霸凌加劇的共犯機制。
+              </div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border-l-4 border-[#7D848C] border-[#E5E0D8] shadow-sm">
+              <div class="text-xs font-bold text-[#5A626A]">局外者 / 冷眼者</div>
+              <div class="text-[11px] text-[#5A626A] mt-1 leading-relaxed">
+                默默旁觀或假裝沒看見。沉默傳遞了「此行為被集體默認」的錯誤訊號，助長常態化。
+              </div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border-l-4 border-[#4E6351] border-[#E5E0D8] shadow-sm">
+              <div class="text-xs font-bold text-[#4E6351]">保護者 / 守護者</div>
+              <div class="text-[11px] text-[#5A626A] mt-1 leading-relaxed">
+                挺身喝止、尋求師長協助、私下安撫陪伴。校園霸凌防制的核心在於擴大此群體。
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#F0F4F8] p-3 rounded border border-[#D5E1ED] text-xs text-[#203346] leading-relaxed">
+            <strong>網路霸凌（Cyberbullying）的匿名危機：</strong>網路螢幕消除實體面部表情反饋，大幅削弱情感同理；物理距離與匿名帳號讓個人責任感降至冰點，使責任擴散呈指數級激增。
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: 綜合博弈模型 -->
+      <div id="slide-8" class="slide-pane">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E3DA] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-[#BD3A2C] text-white px-2 py-0.5 rounded font-bold">綜合對策 · 其の柒</span>
+              <span class="text-xs text-[#5A626A]">六篇文獻跨時空綜合體系</span>
+            </div>
+            <span class="text-xs font-bold text-[#BD3A2C]">博弈整合決策模型</span>
+          </div>
+          <h2 class="text-xl font-bold text-[#202428]">打破沉默鏈：雙軌重構學校霸凌介入防護網</h2>
+          <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm space-y-2">
+            <div class="text-xs font-mono font-bold text-[#203346] bg-[#F4F1EA] p-2 rounded">
+              Logit(P(介入)) = (內在社會關懷驅力) - (外部情境壓制力)<br>
+              = [α₁·道德直覺 + α₂·情感同理] - [β₁·責任擴散 + β₂·多元無知 + β₃·報復恐懼]
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[#EFF5F1] p-3 rounded-lg border border-[#4E6351]/30">
+              <div class="text-xs font-bold text-[#4E6351]">軌道一：拉升內在社會關懷（SEL 社會情緒學習）</div>
+              <ul class="text-[11px] text-[#4E6351] mt-1 list-disc list-inside space-y-1">
+                <li>實施 SEE Learning（社會情緒與倫理培育課程）</li>
+                <li>情境模擬演練，喚醒青少年對不公的道德敏感度</li>
+                <li>將「保護者」塑造為全校推崇的積極典範</li>
+              </ul>
+            </div>
+            <div class="bg-[#FDF2F0] p-3 rounded-lg border border-[#BD3A2C]/30">
+              <div class="text-xs font-bold text-[#BD3A2C]">軌道二：掃除外部情境阻礙（制度去風險化）</div>
+              <ul class="text-[11px] text-[#BD3A2C] mt-1 list-disc list-inside space-y-1">
+                <li>落實真正的「匿名通報系統」，杜絕吹哨者被肉搜</li>
+                <li>建立同儕吹哨者免責與反報復實體安全網</li>
+                <li>簡化通報流程，破除「惹麻煩、做筆錄」的恐懼</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: 結語反思 -->
+      <div id="slide-9" class="slide-pane">
+        <div class="space-y-5 text-center py-4">
+          <div class="w-20 h-20 mx-auto rounded-full border-4 border-[#BD3A2C] flex items-center justify-center text-[#BD3A2C] text-2xl font-black bg-[#FDF2F0]">
+            圓
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs text-[#A67C43] tracking-widest font-semibold">結び · 終章反思</div>
+            <h2 class="text-2xl md:text-3xl font-black text-[#202428]">
+              從冷漠的深淵，走向正義的守護
+            </h2>
+            <p class="text-sm text-[#5A626A] max-w-xl mx-auto leading-relaxed">
+              跨越 57 年的學術求索（1968–2025）：<br>
+              集體冷漠從來不是人性的宿命，而是情境與制度的囚牢。<br>
+              唯有社會關懷賦能，方能讓每一位旁觀者成為校園的光。
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-3 bg-[#F0EDE6] px-4 py-2 rounded-full border border-[#DDD7CD] text-xs text-[#5A626A]">
+            <span>Darley & Latané (1968)</span>
+            <span>·</span>
+            <span>Agnew (2014)</span>
+            <span>·</span>
+            <span>陳柏勳 (2021)</span>
+            <span>·</span>
+            <span>張思雨 (2025)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Speaker Notes Drawer (Collapsible) -->
+    <div id="notesDrawer" class="hidden bg-[#F2EFE9] border-t border-[#E0DAD0] p-4 text-xs text-[#5A626A] transition-all">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-bold text-[#202428] flex items-center gap-1">
+          <span class="hanko w-4 h-4 text-[9px]">講</span> 講者演講備忘錄與逐字稿重點
+        </span>
+        <span id="notesSlideTag" class="text-[10px] bg-[#E5E0D8] px-2 py-0.5 rounded text-[#202428] font-mono">頁 1 / 9</span>
+      </div>
+      <div id="notesContent" class="leading-relaxed bg-white p-3 rounded border border-[#DDD7CD]">
+        載入中...
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <div class="bg-[#FAF9F6] border-t border-[#E5E0D8] px-4 py-2 flex items-center justify-between text-[11px] text-[#7D848C]">
+      <div>
+        <span>主講：社會關懷與旁觀者介入研究</span>
+        <span class="mx-2">|</span>
+        <span>風格：日式和風簡約美學</span>
+      </div>
+      <div>
+        按 <kbd class="px-1.5 py-0.5 bg-[#EFECE5] rounded border border-[#DDD7CD] text-[#202428] font-mono">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#EFECE5] rounded border border-[#DDD7CD] text-[#202428] font-mono">→</kbd> 或點擊上方頁次切換
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const speakerNotes = [
+      "【第 1 頁講稿】各位師長與研究夥伴好。當街頭暴力或校園霸凌發生時，為什麼多數人選擇冷眼旁觀？而少數人卻能挺身而出？今天我們跨越半個世紀的學術脈絡，整合 1968 年開山心理學實驗、2014 年社會關懷理論，以及臺灣在高中職霸凌現場的最新實證，共同探討這場『人性自私與社會關懷』的深刻對話。",
+      "【第 2 頁講稿】1968 年 Darley 與 Latané 進行了著名的癲癇對講實驗。當受試者以為只有自己與受害者在線上時，求救率高達 85%；但當在場旁觀者增加到 4 人時，通報率暴跌到 31%，反應時間拖長三倍。這確立了『責任擴散（Diffusion of Responsibility）』：旁觀者越多，個人的道德自覺被均攤，造就了結構性的沉默。",
+      "【第 3 頁講稿】同年冒煙房間實驗中，單人獨處有 75% 迅速通報；但身邊有兩位假裝若無其事的同夥時，通報率瞬間降到 10%！90% 的人選擇忍受濃煙繼續寫問卷。這證實了『多元無知（Pluralistic Ignorance）』：危機初期，我們往往透過觀察他人的平靜來欺騙自己『應該沒事』，集體冷漠是互相誤導的產物。",
+      "【第 4 頁講稿】1964 年紐約凱蒂案常被誤傳為 38 人冷血見死不救，但 Manning (2007) 考證證實是媒體誇大與警方卸責，當晚確有鄰居報警。東華大學盧亭榕教授指出，臺灣民眾不願報警往往不是無情，而是恐懼做筆錄與出庭的『司法程序麻煩』。宣導 110 現場免筆錄是破除冷漠的重要制度鑰匙。",
+      "【第 5 頁講稿】古典犯罪學總預設『人皆自私自利』。2014 年 Robert Agnew 提出社會關懷理論，指出演化賦予人類超越自利的四大親社會本能：關懷福祉、親密合作、道德直覺與規範遵從。特別是道德直覺，讓我們目睹他人受苦時產生內在痛感，成為打破旁觀者冷漠的強大內在動力。",
+      "【第 6 頁講稿】陳柏勳教授針對高雄 1,100 名高中職生的實證研究發現了關鍵分流：當面對重大肢體暴力時，驅動學生冒險當場制止的是『道德直覺』；而在面對排擠孤立等關係霸凌時，驅動學生事後私下安慰受害者的則是『情感同理心』。不同霸凌情境需要調動不同的內在素養。",
+      "【第 7 頁講稿】張思雨 (2025) 指出，霸凌現場分為給予權力回饋的『助推者』、讓暴力常態化的『局外者』，以及挺身捍衛的『保護者』。在網路欺凌時代，螢幕隔絕與匿名性使責任擴散呈指數級放大。我們必須在個體認知、情境安全與文化常模三個層面同步施策。",
+      "【第 8 頁講稿】綜合六篇文獻，學生的介入行為取決於『內在社會關懷驅動力』是否大於『外部情境壓制力』。學校教育必須雙軌並進：第一，推動 SEL 與 SEE Learning 倫理培育，強化學生的道德敏感度；第二，建立真正免於報復恐懼的匿名保護體系，將介入的情境成本降到最低。",
+      "【第 9 頁講稿】從 1968 年紐約實驗室裡的濃煙與對講機，到 2021 年高雄高中職校園裡的霸凌調查，半個世紀的研究告訴我們：集體冷漠是情境的牢籠，而社會關懷與制度支持是破局的鑰匙。唯有教育引領每位學生從局外人轉變為守護者，校園才能真正成為免於恐懼的港灣。謝謝大家！"
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = 9;
+
+    function updateView() {
+      for (let i = 1; i <= totalSlides; i++) {
+        const pane = document.getElementById(`slide-${i}`);
+        if (pane) {
+          pane.classList.toggle('active', i === currentSlide);
+        }
+      }
+
+      document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        const idx = parseInt(btn.getAttribute('data-idx'));
+        if (idx === currentSlide) {
+          btn.className = 'pill-btn px-2.5 py-1 rounded bg-[#BD3A2C] text-white font-bold whitespace-nowrap shadow-sm';
+        } else {
+          btn.className = 'pill-btn px-2.5 py-1 rounded bg-white text-[#5A626A] hover:bg-[#FAF9F6] border border-[#DDD7CD] whitespace-nowrap';
+        }
+      });
+
+      document.getElementById('notesSlideTag').textContent = `頁 ${currentSlide} / ${totalSlides}`;
+      document.getElementById('notesContent').textContent = speakerNotes[currentSlide - 1];
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateView();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateView();
+      }
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notesDrawer');
+      const btn = document.getElementById('notesBtn');
+      drawer.classList.toggle('hidden');
+      if (drawer.classList.contains('hidden')) {
+        btn.classList.remove('bg-[#EFECE5]', 'text-[#BD3A2C]');
+      } else {
+        btn.classList.add('bg-[#EFECE5]', 'text-[#BD3A2C]');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleNotes();
+      }
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
